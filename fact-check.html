@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How we check our facts &middot; BCE Comics Pod</title>
+<meta name="description" content="Two hosts, two hours, a lot of comics history: some of it comes out wrong. What BCE Comics Pod does about it before anything goes out.">
+<meta property="og:title" content="How BCE Comics Pod checks its facts">
+<meta property="og:description" content="What happens to a mistake said on air, and the check every short clip passes before it posts.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bce.stojr.com/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  :root{
+    --red:#ED1D24; --red-deep:#9E1318; --bone:#F5F5F5; --band:#303030; --blue:#0B72E7;
+    --yellow:#F0F051; --on-yellow:#17170F;
+    --paper:#f4f2f0; --paper-2:#ebe8e4; --card:#ffffff; --ink:#16141a; --body:#3b3740; --muted:#746d78;
+    --red-text:#9E1318; --hold:#9E1318;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#121013; --paper-2:#1a171c; --card:#1c191e; --ink:#f2efec; --body:#ccc5cd; --muted:#938b98;
+      --red-text:#FF6166;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#121013; --paper-2:#1a171c; --card:#1c191e; --ink:#f2efec; --body:#ccc5cd; --muted:#938b98;
+    --red-text:#FF6166;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--paper); color:var(--body);
+    font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--red-text)}
+  :focus-visible{outline:3px solid var(--red); outline-offset:2px}
+  .display{font-family:Impact,Anton,"Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.01em}
+  .label{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-weight:700; text-transform:uppercase}
+  .kicker{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-weight:700; font-size:18px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--red-text); margin:0}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+
+  .top{background:var(--band); border-top:6px solid var(--red); border-bottom:4px solid var(--blue); color:var(--bone)}
+  .top .wrap{padding-top:clamp(32px,6vw,48px); padding-bottom:clamp(30px,6vw,46px)}
+  .top .show{margin:0 0 10px; font:600 18px/1 "Barlow Condensed","Arial Narrow",sans-serif; letter-spacing:.2em; color:#C9C5BA}
+  .top .show a{color:inherit; text-decoration:none}
+  .top h1{margin:0 0 14px; font-size:clamp(46px,9vw,88px); line-height:.95; color:var(--bone)}
+  .top p.lead{margin:0; max-width:46ch; font-size:clamp(18px,2.4vw,22px); line-height:1.45; color:#C9C5BA}
+
+  section{padding:clamp(32px,6vw,48px) 0}
+  section.alt{background:var(--paper-2)}
+  h2{margin:8px 0 22px; font-size:clamp(32px,5.4vw,48px); line-height:1; color:var(--ink)}
+
+  .steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none}
+  .step{background:var(--card); border-top:5px solid var(--red); padding:18px 18px 20px}
+  .step .n{display:block; font-family:Impact,Anton,sans-serif; font-size:40px; line-height:1; color:var(--red)}
+  .step .t{display:block; margin:8px 0 6px; font-size:24px; line-height:1.1; color:var(--ink)}
+  .step p{margin:0; color:var(--body)}
+
+  .example{margin-top:16px; background:var(--card); padding:24px 26px; display:grid;
+    grid-template-columns:minmax(0,1fr) auto; gap:24px 32px; align-items:center}
+  .said .label{display:block; font-size:16px; letter-spacing:.16em; color:var(--muted); font-weight:600}
+  .said q{display:block; margin:6px 0 6px; font-size:22px; line-height:1.4; font-style:italic; color:var(--ink); quotes:"\201C" "\201D"}
+  .said small{font-size:15px; color:var(--muted)}
+  .pop{display:flex; align-items:center}
+  .pop .logo{flex:none; width:112px; height:112px; border-radius:50%; background:var(--red); border:4px solid #fff;
+    box-shadow:0 0 0 3px var(--red); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    position:relative; z-index:1; color:var(--bone); font-family:Impact,Anton,sans-serif}
+  .pop .logo b{font-weight:400; font-size:42px; line-height:.9}
+  .pop .logo span{font-size:11px; letter-spacing:.04em}
+  .pop .words{margin-left:-26px; padding:14px 22px 14px 42px; background:#fff; border:3px solid var(--red);
+    border-radius:16px; font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:700; line-height:1.1}
+  .pop .words span{display:block; font-size:24px; color:#9E1318}
+  .pop .words strong{display:block; font-size:30px; color:#16141a}
+  .note{margin:18px 0 0; font-size:18px; color:var(--body); max-width:70ch}
+
+  .checks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  .check{background:var(--card); border-left:5px solid var(--band); padding:18px 20px}
+  :root[data-theme="dark"] .check{border-left-color:#5a5560}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .check{border-left-color:#5a5560}}
+  .check .t{display:block; margin:0 0 8px; font-size:24px; line-height:1.1; color:var(--ink)}
+  .check p{margin:0}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; padding:0; list-style:none}
+  .chips li{padding:4px 12px; font:700 17px/1.3 "Barlow Condensed","Arial Narrow",sans-serif; letter-spacing:.08em; border:2px solid}
+  .chips .pass{border-color:var(--ink); color:var(--ink)}
+  .chips .reword{background:var(--yellow); border-color:var(--yellow); color:var(--on-yellow)}
+  .chips .hold{background:var(--hold); border-color:var(--hold); color:var(--bone)}
+
+  .rules{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 32px; margin:24px 0 0; padding:0; list-style:none}
+  .rules li{padding-left:14px; border-left:3px solid var(--red); font-size:17px; line-height:1.45; color:var(--ink)}
+  .rules li.pick{border-left-color:var(--muted)}
+
+  footer{background:var(--band); border-top:6px solid var(--red); color:var(--bone)}
+  footer .wrap{padding-top:24px; padding-bottom:26px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px}
+  footer .name{font-family:Impact,Anton,sans-serif; font-size:34px; line-height:1; color:var(--bone); text-decoration:none}
+  footer .tag{font:600 16px/1 "Barlow Condensed","Arial Narrow",sans-serif; letter-spacing:.34em; color:#C9C5BA}
+  footer a.home{color:#C9C5BA}
+
+  @media (max-width:900px){
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .checks{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .steps,.rules{grid-template-columns:minmax(0,1fr)}
+    .example{grid-template-columns:minmax(0,1fr); padding:20px 16px}
+    .pop .logo{width:76px; height:76px; border-width:3px; box-shadow:0 0 0 2px var(--red)}
+    .pop .logo b{font-size:29px}
+    .pop .logo span{font-size:8px}
+    .pop .words{margin-left:-20px; padding:9px 12px 9px 30px; border-radius:12px}
+    .pop .words span{font-size:17px}
+    .pop .words strong{font-size:20px; white-space:nowrap}
+  }
+</style>
+<!-- bce-menu v1 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap"><style>
+:root{--bce-lead:#ED1D24;--bce-lead-ink:#9E1318;--bce-second:#0B72E7;--bn-bg:#ffffff;--bn-ink:#16141a;--bn-ink-2:#3b3740;--bn-line:#ded8d3;--bn-focus:#9E1318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bce-lead:#0B72E7;--bce-lead-ink:#62AEFF;--bce-second:#ED1D24;--bn-bg:#0c0c0e;--bn-ink:#F6F3EA;--bn-ink-2:#C9C5BA;--bn-line:rgba(246,243,234,.16);--bn-focus:#F0F051}}
+:root[data-theme="dark"]{--bce-lead:#0B72E7;--bce-lead-ink:#62AEFF;--bce-second:#ED1D24;--bn-bg:#0c0c0e;--bn-ink:#F6F3EA;--bn-ink-2:#C9C5BA;--bn-line:rgba(246,243,234,.16);--bn-focus:#F0F051}
+.bce-nav{display:none;background:var(--bn-bg);border-bottom:1px solid var(--bn-line);
+ font:600 15px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;position:relative;z-index:30;-webkit-font-smoothing:antialiased}
+html.bce-nav-on .bce-nav{display:block}
+.bce-nav *{box-sizing:border-box}
+.bn-in{max-width:1240px;margin:0 auto;padding:0 16px;min-height:50px;display:flex;align-items:center;gap:6px 18px}
+.bn-mark{font:400 19px/1 Impact,"Anton","Arial Narrow Bold",sans-serif;color:#fff;background:#ED1D24;padding:5px 9px 3px;text-decoration:none;letter-spacing:.02em;flex:0 0 auto}
+.bn-links{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:2px;flex:1 1 auto;min-width:0}
+.bn-links li{display:flex}
+.bn-links a,.bn-links .bn-here{display:flex;align-items:center;min-height:50px;padding:3px 10px 0;color:var(--bn-ink-2);text-decoration:none;
+ text-transform:uppercase;letter-spacing:.14em;border-bottom:3px solid transparent;white-space:nowrap}
+.bn-links a:hover{color:var(--bn-ink)}
+.bn-links a[aria-current="page"],.bn-links a.bn-up{color:var(--bn-ink);border-bottom-color:var(--bce-lead)}
+.bn-links .bn-here{color:var(--bce-lead-ink);letter-spacing:.1em;padding-left:2px}
+.bn-links .bn-here::before{content:"/";color:var(--bn-ink-2);margin-right:10px}
+.bn-links .bn-lk{display:none}
+html.bce-unlocked .bn-links .bn-lk{display:flex}
+.bn-menu{display:none}
+.bn-menu{font:700 13px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--bn-ink-2);background:transparent;border:0;padding:8px 10px 7px;cursor:pointer;min-height:34px}
+/* the toggle: one icon button - a moon in light mode (press for dark), a sun in dark mode (Stephen,
+   2026-10-26: "smaller and just use that sun/moon icon that websites use") */
+.bn-theme{flex:0 0 auto;margin-left:auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+ color:var(--bn-ink-2);background:transparent;border:0;border-radius:50%;padding:0;cursor:pointer}
+.bn-theme:hover{color:var(--bn-ink);background:var(--bn-line)}
+.bn-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bn-theme .bn-sun,:root[data-theme="dark"] .bn-theme .bn-moon{display:none}
+:root[data-theme="dark"] .bn-theme .bn-sun{display:block}
+.bce-nav a:focus-visible,.bce-nav button:focus-visible{outline:2px solid var(--bn-focus);outline-offset:2px}
+@media (max-width:720px){
+ .bn-in{flex-wrap:wrap;gap:0 10px}
+ .bn-menu{display:block;border:2px solid var(--bn-line);margin-left:auto}
+ .bn-theme{margin-left:0}
+ .bn-links{display:none;order:9;flex:0 0 100%;flex-direction:column;gap:0;border-top:1px solid var(--bn-line);margin:0 -16px;padding:4px 0 8px}
+ .bce-nav.open .bn-links{display:flex}
+ .bn-links a,.bn-links .bn-here{min-height:46px;padding:0 16px;border-bottom:0;border-left:4px solid transparent;font-size:18px}
+ .bn-links a[aria-current="page"],.bn-links a.bn-up{border-left-color:var(--bce-lead)}
+ .bn-links .bn-here{padding-left:36px}
+ .bn-links .bn-here::before{display:none}
+}
+@media print{.bce-nav{display:none!important}}
+</style><script>(function(){var d=document.documentElement,s=null,u=null;
+try{s=localStorage.getItem("bceTheme")}catch(e){}
+try{u=localStorage.getItem("bceSiteKey1")}catch(e){}
+if(u)d.classList.add("bce-unlocked");
+var w=window.innerWidth,h=window.innerHeight,obs=/obs/.test(location.hash||"")||(w===1920&&h===1080)||(w===1080&&h===1244),m="unlocked";
+var on=m==="always"||(m==="unlocked"&&!!u)||(m==="screen"&&!obs)||(m==="phone"&&!obs&&w<=700&&h>w);
+if(on){d.classList.add("bce-nav-on");if(s!=="light"&&s!=="dark")s=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",s)}
+})();</script>
+<!-- /bce-menu -->
+</head>
+<body>
+<!-- bce-menu v1 -->
+<nav class="bce-nav" id="bce-nav" aria-label="Site"><div class="bn-in"><a class="bn-mark" href="/" aria-label="BCE Comics Pod home">BCE</a><button type="button" class="bn-menu" aria-expanded="false" aria-controls="bn-links">Menu</button><ul class="bn-links" id="bn-links"><li><a href="/">Home</a></li><li class="bn-lk"><a href="/plan/">Plan</a></li><li class="bn-lk"><a href="/plan/social.html">Social</a></li><li class="bn-lk"><a href="/plan/backlog.html">Backlog</a></li><li class="bn-lk"><a href="/plan/posted.html">Posted</a></li><li class="bn-lk"><a href="/plan/analytics.html">Analytics</a></li><li class="bn-lk"><a href="/plan/workflow.html">Workflow</a></li><li><a href="/legacy/">Legacy</a></li><li class="bn-lk"><a href="/wiki/">Wiki</a></li></ul><button type="button" class="bn-theme" aria-label="Switch colour mode"><svg class="bn-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="bn-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></nav><script>(function(){var d=document.documentElement,n=document.getElementById("bce-nav");if(!n)return;
+if(location.protocol==="file:"){[].forEach.call(n.querySelectorAll("a[href^='/']"),function(a){a.href="https://bce.stojr.com"+a.getAttribute("href")})}
+var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function cur(){var t=d.getAttribute("data-theme");return t||(mq&&mq.matches?"dark":"light")}
+var tb=n.querySelector(".bn-theme");
+function show(){var o=cur()==="dark"?"light":"dark";tb.setAttribute("aria-label","Switch to "+o+" mode");tb.title="Switch to "+o+" mode"}
+tb.addEventListener("click",function(){var t=cur()==="dark"?"light":"dark";
+ d.setAttribute("data-theme",t);try{localStorage.setItem("bceTheme",t)}catch(e){}show();
+ try{window.dispatchEvent(new CustomEvent("bce-theme",{detail:t}))}catch(e){}});
+if(mq&&mq.addEventListener)mq.addEventListener("change",function(){var s=null;try{s=localStorage.getItem("bceTheme")}catch(e){}if(!s)d.setAttribute("data-theme",mq.matches?"dark":"light");show()});
+var mb=n.querySelector(".bn-menu");mb.addEventListener("click",function(){var o=n.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false")});
+show()})();</script>
+<!-- /bce-menu -->
+
+<header class="top">
+  <div class="wrap">
+    <p class="show"><a href="/">BCE COMICS POD</a></p>
+    <h1 class="display">How we check our facts</h1>
+    <p class="lead">Two hosts, two hours, a lot of comics history: some of it comes out wrong. This is what happens before anything we make goes out.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <p class="kicker">The full episode</p>
+    <h2 class="display">Said wrong on air? It gets put right on screen.</h2>
+    <ol class="steps">
+      <li class="step"><span class="n" aria-hidden="true">1</span><span class="t label">Read it all</span>
+        <p>The whole transcript is read for anything stated as fact: a date, a name, a creator credit, an issue number.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">2</span><span class="t label">Find a source</span>
+        <p>Every flag is checked against a source, the book itself first. Plenty of flags do not survive this step.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">3</span><span class="t label">The hosts decide</span>
+        <p>Nick and stojr see each one with the clip and the source, and say yes or no. The upload waits for their answer.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">4</span><span class="t label">Put it right</span>
+        <p>The BCE logo pops up with the correction for a few seconds. The conversation itself is never edited.</p></li>
+    </ol>
+
+    <figure class="example" aria-label="An example correction">
+      <figcaption class="said">
+        <span class="label">Said on air</span>
+        <q>Norman Osborn has been made the new head of S.H.I.E.L.D.</q>
+        <small>New Avengers, Secret Invasion episode</small>
+      </figcaption>
+      <div class="pop" role="img" aria-label="The pop-up: the round BCE logo beside the words Not S.H.I.E.L.D.: he runs H.A.M.M.E.R.">
+        <div class="logo" aria-hidden="true"><b>BCE</b><span>COMICS POD</span></div>
+        <div class="words" aria-hidden="true"><span>Not S.H.I.E.L.D.:</span><strong>he runs H.A.M.M.E.R.</strong></div>
+      </div>
+    </figure>
+    <p class="note">On that episode the first read flagged 17 things. 7 held up against a source; the hosts put 6 on screen and called the seventh too small to stop the show for.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Every short clip</p>
+    <h2 class="display">Nothing posts without a pass.</h2>
+    <div class="checks">
+      <div class="check"><span class="t label">What was said</span>
+        <p>Every claim of fact in the clip is checked: our own collection records and show archive first, then the web. Opinions and jokes pass.</p></div>
+      <div class="check"><span class="t label">What we wrote</span>
+        <p>The title card, title and captions are read against what the hosts actually said, a minute and a half either side.</p></div>
+      <div class="check"><span class="t label">The verdict</span>
+        <ul class="chips"><li class="pass">PASS</li><li class="reword">REWORD</li><li class="hold">HOLD</li></ul>
+        <p>A held clip is kept off every platform. Change the clip or its caption and it is checked again.</p></div>
+    </div>
+    <ul class="rules">
+      <li><strong>Held</strong> when our own words say something the hosts did not.</li>
+      <li><strong>Held</strong> when the point of the clip is wrong.</li>
+      <li><strong>Held</strong> when it repeats a slip we have already found. Every known slip goes on a list.</li>
+      <li class="pick"><strong>Picked</strong> for opinions and reactions first, so a clip rests on what we think, not on trivia.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="name" href="/">BCE COMICS POD</a>
+    <span class="tag">BIG COLLECTED EDITIONS</span>
+    <a class="home" href="/">Listen and watch</a>
+  </div>
+</footer>
+
+</body>
+</html>
